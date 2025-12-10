@@ -13,6 +13,10 @@ def bebisify(target_path, bebis_dir):
 
     # bebisify target
     for root, dirs, files in os.walk(target_path):
+
+        # exclude bebis
+        dirs[:] = [d for d in dirs if os.path.abspath(os.path.join(root, d)) != os.path.abspath(bebis_dir)]
+
         for file in files:
 
             file_path = os.path.join(root, file)
