@@ -6,17 +6,13 @@ def bebisify(target_path, bebis_dir):
     bebis_map = {}
 
     for f in os.listdir(bebis_dir):
-
         full = os.path.join(bebis_dir, f)
-
         if os.path.isfile(full):
-
             ext = os.path.splitext(f)[1].lower()
             bebis_map[ext] = full
 
     # bebisify target
     for root, dirs, files in os.walk(target_path):
-
         for file in files:
 
             file_path = os.path.join(root, file)
@@ -29,38 +25,35 @@ def bebisify(target_path, bebis_dir):
 
                 try:
                     os.remove(file_path)
-
                 except Exception as e:
-                    print(f"cant remove: {file_path} -> {e}")
+                    print(f"Can't remove: {file_path} -> {e}")
                     continue
 
                 try:
                     shutil.copy2(target_bebis, file_path)
                     print(f"{file_path} replaced")
-
                 except Exception as e:
-
-                    print(f"cant copy: {file_path} -> {e}")
+                    print(f"Can't copy: {file_path} -> {e}")
 
 
 if __name__ == "__main__":
 
     if len(sys.argv) < 2:
-        print("usage: python bebisify.py <target path>")
+        print("Usage: python bebisify.py <target_path>")
         sys.exit(1)
 
     target = sys.argv[1]
     bebis = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bebis")
 
-    q1 = input(f"'are you sure you want to bebisify '{target}'? (y/n): ").strip().lower()
+    q1 = input(f"Are you sure you want to bebisify \"{target}\"? 🤔 (y/n): ").strip().lower()
     if q1 != "y":
-        print("cancelled")
+        print("Cancelled 🙏")
         sys.exit(0)
 
-    q2 = input("are you REALLY sure? all matching files will be modified. (y/n): ").strip().lower()
+    q2 = input("Are you REALLY sure? 👀 All matching files will be modified 🚨 (y/n): ").strip().lower()
     if q2 != "y":
-        print("cancelled")
+        print("Cancelled 🙏")
         sys.exit(0)
 
     bebisify(target, bebis)
-    print("bebisified")
+    print("Bebisified 💫")
